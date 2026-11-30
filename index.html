@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Urba's Produções — Música que transforma marcas em presença</title>
+<meta name="description" content="Jingles, vinhetas, trilhas sonoras e identidade sonora originais para empresas, rádios, eventos e redes sociais. Peça seu orçamento pelo WhatsApp.">
+<link rel="icon" href="logo-urbas.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#041728;
+    --navy-900:#061f36;
+    --navy-800:#082a48;
+    --navy-700:#0b3558;
+    --cyan:#4db3d9;
+    --cyan-soft:#8fd3ec;
+    --ice:#eaf6fc;
+    --wood:#e0a35a;
+    --text:#d6e6f1;
+    --muted:#a9c4d8;
+    --radius:20px;
+    --wa:#25d366;
+    --line:rgba(255,255,255,.1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--navy-900);
+    color:var(--text);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:'Sora',sans-serif;color:#fff;line-height:1.1;letter-spacing:-.02em}
+  .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+  section{padding:90px 0}
+  section.alt{background:rgba(255,255,255,.03)}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'Sora',sans-serif;font-size:.78rem;font-weight:600;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:34px;height:2px;background:var(--cyan)}
+  .section-title{font-size:clamp(2rem,4.2vw,3rem);font-weight:800;margin-bottom:16px}
+  .section-lead{max-width:640px;font-size:1.06rem;color:var(--muted)}
+
+  /* buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    font-family:'Sora',sans-serif;font-weight:700;font-size:.88rem;letter-spacing:.06em;
+    text-transform:uppercase;padding:16px 28px;border-radius:999px;
+    border:2px solid transparent;cursor:pointer;transition:.25s ease;
+  }
+  .btn-primary{background:var(--cyan);color:var(--navy-900)}
+  .btn-primary:hover{background:var(--ice);transform:translateY(-3px);box-shadow:0 14px 34px -10px rgba(77,179,217,.6)}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+  .btn-ghost:hover{background:var(--wa);border-color:var(--wa);color:#04210f;transform:translateY(-3px)}
+  .btn-ghost svg{width:20px;height:20px;fill:currentColor}
+  .btn-plans{background:transparent;color:var(--cyan);border-color:var(--cyan)}
+  .btn-plans:hover{background:var(--cyan);color:var(--navy-900);transform:translateY(-3px);box-shadow:0 14px 34px -10px rgba(77,179,217,.6)}
+
+  /* header */
+  header{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    background:rgba(6,31,54,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,.07);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;height:72px}
+  .brand{display:flex;align-items:center;gap:12px;font-family:'Sora',sans-serif;font-weight:800;color:#fff;font-size:1.02rem;white-space:nowrap}
+  .brand img{width:44px;height:44px;border-radius:50%}
+  nav ul{display:flex;gap:24px;list-style:none;font-size:.88rem;font-weight:500}
+  nav a:hover{color:var(--cyan)}
+  .nav-right{display:flex;align-items:center;gap:12px}
+  .lang{display:inline-flex;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04)}
+  .lang button{
+    font-family:'Sora',sans-serif;font-weight:700;font-size:.74rem;letter-spacing:.12em;
+    padding:7px 13px;border:0;border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;transition:.2s;
+  }
+  .lang button[aria-pressed="true"]{background:var(--cyan);color:var(--navy-900)}
+  .lang button:hover:not([aria-pressed="true"]){color:#fff}
+  .nav-right .btn{padding:10px 20px;font-size:.74rem}
+  .menu-toggle{display:none;background:none;border:0;color:#fff;font-size:1.7rem;cursor:pointer}
+
+  /* hero */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;
+    padding:130px 0 80px;overflow:hidden;
+    background:
+      radial-gradient(900px 500px at 85% 20%,rgba(77,179,217,.18),transparent 60%),
+      radial-gradient(700px 500px at 0% 100%,rgba(224,163,90,.10),transparent 60%),
+      var(--navy-900);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+  .hero h1{font-size:clamp(2.6rem,6.4vw,5rem);font-weight:800;margin-bottom:12px}
+  .hero .subtitle{
+    font-family:'Sora',sans-serif;font-weight:700;color:var(--cyan);
+    font-size:clamp(1.15rem,2.2vw,1.6rem);letter-spacing:.02em;margin-bottom:22px;
+  }
+  .hero p.lead{font-size:clamp(1.02rem,1.4vw,1.2rem);max-width:560px;color:#c6dbea;margin-bottom:34px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px}
+  .hero-visual{
+    position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 40px 90px -30px rgba(0,0,0,.7),0 0 0 8px rgba(255,255,255,.03);
+    background:var(--navy-700);
+  }
+  .hero-visual img{width:100%;height:100%;object-fit:cover}
+  .hero-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,31,54,.6),transparent 45%)}
+  .rec{
+    position:absolute;left:18px;bottom:18px;z-index:1;
+    display:flex;align-items:center;gap:10px;
+    font-family:'Sora',sans-serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+    padding:10px 16px;border-radius:999px;background:rgba(6,31,54,.75);
+    border:1px solid rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  .rec i{width:10px;height:10px;border-radius:50%;background:#ff4d4d;animation:pulse 1.4s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+
+  /* services */
+  .services{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:52px}
+  .card{
+    position:relative;padding:36px;border-radius:var(--radius);
+    background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+    border:1px solid var(--line);transition:.3s ease;overflow:hidden;
+  }
+  .card:hover{transform:translateY(-6px);border-color:var(--cyan);box-shadow:0 30px 60px -30px rgba(77,179,217,.45)}
+  .card .ico{font-size:2rem;margin-bottom:14px}
+  .card h3{font-size:1.5rem;margin-bottom:10px}
+  .card p{color:var(--muted);margin-bottom:18px}
+  .card .more{display:inline-block;margin-top:6px;font-family:'Sora',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--wood)}
+  .card .more:hover{color:#fff}
+  .duo{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:48px}
+  .duo .btn{margin-top:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
+  .chip{padding:12px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:#fff;font-weight:500;transition:.25s}
+  .chip:hover{background:var(--cyan);color:var(--navy-900);border-color:var(--cyan)}
+
+  /* portfolio */
+  .tracks{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:48px}
+  .track{padding:26px;border-radius:var(--radius);background:linear-gradient(160deg,var(--navy-700),var(--navy-800));border:1px solid rgba(255,255,255,.09)}
+  .track small{font-family:'Sora',sans-serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
+  .track h3{font-size:1.2rem;margin:8px 0 18px}
+  .wave{display:flex;align-items:center;gap:3px;height:46px;margin-bottom:16px}
+  .wave i{flex:1;background:var(--cyan-soft);border-radius:3px;opacity:.75}
+  .track .btn{width:100%;padding:14px 20px}
+
+  /* table */
+  .table-scroll{overflow-x:auto;margin-top:44px;border-radius:var(--radius);border:1px solid var(--line)}
+  .compare{width:100%;border-collapse:collapse;min-width:640px;font-size:.96rem}
+  .compare th,.compare td{padding:16px 20px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08)}
+  .compare th{font-family:'Sora',sans-serif;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan-soft)}
+  .compare tr:last-child td{border-bottom:0}
+  .compare td b{color:#fff}
+  .compare td:last-child a{color:var(--cyan);font-weight:600;white-space:nowrap}
+  .compare td:last-child a:hover{color:#fff}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:56px;counter-reset:s}
+  .step{padding:26px 22px;border-radius:var(--radius);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+  .step::before{
+    counter-increment:s;content:"0" counter(s);
+    display:block;font-family:'Sora',sans-serif;font-weight:800;font-size:2.1rem;color:var(--cyan);margin-bottom:12px;
+  }
+  .step h3{font-size:1.1rem;margin-bottom:8px}
+  .step p{font-size:.92rem;color:var(--muted)}
+
+  /* contact */
+  #contato{background:linear-gradient(135deg,var(--navy-700),var(--navy-900))}
+  .cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+  .cta-grid h2{font-size:clamp(2.1rem,4.6vw,3.5rem);font-weight:800;margin-bottom:20px}
+  .cta-grid h2 span{color:var(--cyan)}
+  .faq{margin-top:30px;display:grid;gap:10px}
+  .faq details{border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:rgba(255,255,255,.04)}
+  .faq summary{cursor:pointer;font-weight:600;color:#fff}
+  .faq p{margin-top:10px;font-size:.95rem;color:var(--muted)}
+  form{padding:34px;border-radius:var(--radius);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);display:grid;gap:16px}
+  label{display:grid;gap:7px;font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  input,select,textarea{
+    font:inherit;color:#fff;background:rgba(6,31,54,.7);
+    border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:14px 16px;text-transform:none;letter-spacing:0;font-weight:400;
+  }
+  select option{color:#000}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--cyan);border-color:transparent}
+  textarea{min-height:110px;resize:vertical}
+  form .btn{background:var(--wa);color:#04210f;margin-top:6px}
+  form .btn:hover{transform:translateY(-3px);box-shadow:0 14px 34px -10px rgba(37,211,102,.6)}
+  .hint{font-size:.8rem;color:#7fa0b8;text-align:center}
+
+  footer{padding:44px 0;background:var(--navy-950);border-top:1px solid rgba(255,255,255,.07)}
+  .foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;font-size:.9rem;color:#7fa0b8}
+  .foot .brand img{width:50px;height:50px}
+
+  .wa-float{
+    position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;
+    background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.45);transition:.25s;
+  }
+  .wa-float:hover{transform:scale(1.1)}
+  .wa-float svg{width:30px;height:30px;fill:#04210f}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .rec i{animation:none}
+  }
+
+  @media (max-width:1100px){
+    nav ul{gap:16px;font-size:.82rem}
+    .nav-right .btn{display:none}
+  }
+  @media (max-width:960px){
+    section{padding:64px 0}
+    .hero{padding:110px 0 60px;min-height:auto}
+    .hero-grid,.cta-grid{grid-template-columns:1fr;gap:44px}
+    .hero-visual{aspect-ratio:16/11;order:-1}
+    .services,.duo,.tracks{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    nav ul{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--navy-900);padding:10px 20px 24px;border-bottom:1px solid rgba(255,255,255,.1);font-size:.95rem}
+    nav ul.open{display:flex}
+    nav li a{display:block;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+    .menu-toggle{display:block}
+  }
+  @media (max-width:560px){
+    .steps{grid-template-columns:1fr}
+    .card{padding:28px}
+    .hero-cta .btn{width:100%}
+    .brand span{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#home" class="brand">
+      <img src="logo-urbas.jpg" alt="Logotipo Urba's Produções" data-i18n-alt="logo_alt">
+      <span>URBA'S</span>
+    </a>
+    <nav>
+      <ul id="menu">
+        <li><a href="#servicos" data-i18n="n_servicos">O que produzimos</a></li>
+        <li><a href="#solucoes" data-i18n="n_solucoes">Soluções</a></li>
+        <li><a href="#portfolio" data-i18n="n_portfolio">Portfólio</a></li>
+        <li><a href="#pacotes" data-i18n="n_pacotes">Pacotes</a></li>
+        <li><a href="#como-funciona" data-i18n="n_como">Como funciona</a></li>
+        <li><a href="#contato" data-i18n="n_contato">Contato</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn-primary" href="#contato" data-i18n="cta_quote_short">Pedir orçamento</a>
+      <button class="menu-toggle" id="toggle" aria-label="Abrir menu" data-i18n-aria="menu_aria">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow" data-i18n="hero_eyebrow">Estúdio &amp; criação sonora</span>
+        <h1>Urba's Produções</h1>
+        <p class="subtitle" data-i18n="hero_sub">Sua marca merece ser ouvida.</p>
+        <p class="lead" data-i18n="hero_lead">Jingles, vinhetas e produção sonora personalizada para destacar seu negócio.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#contato" data-i18n="cta_quote">Solicitar orçamento</a>
+          <a class="btn btn-ghost" data-wa="hero" href="https://wa.me/5531996675476" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.700-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.600-.9-2.200-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.500s1.100 2.900 1.200 3.100c.1.200 2.100 3.200 5.100 4.500.7.3 1.300.5 1.700.6.7.2 1.400.2 1.900.1.600-.1 1.700-.7 2-1.400.2-.7.2-1.200.2-1.400-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2z"/></svg>
+            <span data-i18n="cta_wa">Falar no WhatsApp</span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="estudio-urbas.jpg" alt="Estúdio da Urba's Produções" data-i18n-alt="studio_alt">
+        <div class="rec"><i></i> <span data-i18n="rec">Gravando agora</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. O QUE PRODUZIMOS -->
+  <section id="servicos">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="s1_eyebrow">1 · O que produzimos</span>
+        <h2 class="section-title" data-i18n="s1_title">Tudo o que sua marca precisa para soar única.</h2>
+        <p class="section-lead" data-i18n="s1_lead">A Urba's é um estúdio criativo: todo conteúdo sonoro é original e feito sob medida para o seu negócio.</p>
+      </div>
+      <div class="services">
+        <article class="card reveal">
+          <div class="ico">🎵</div>
+          <h3 data-i18n="c1_t">Jingles</h3>
+          <p data-i18n="c1_p">Letra, música e voz originais, com produção, mixagem e finalização. Acompanha 2 versões.</p>
+          <a class="more" href="#contato" data-servico="jingle" data-i18n="c1_a">Quero um jingle →</a>
+        </article>
+        <article class="card reveal">
+          <div class="ico">📻</div>
+          <h3 data-i18n="c2_t">Vinhetas</h3>
+          <p data-i18n="c2_p">Abertura, passagem, promocionais, assinaturas sonoras e chamadas comerciais para rádios, lojas, eventos e redes.</p>
+          <a class="more" href="#contato" data-servico="vinhetas" data-i18n="c2_a">Quero vinhetas →</a>
+        </article>
+        <article class="card reveal">
+          <div class="ico">🎼</div>
+          <h3 data-i18n="c3_t">Trilhas sonoras</h3>
+          <p data-i18n="c3_p">Trilhas instrumentais personalizadas para vídeos, comerciais, apresentações, eventos e campanhas.</p>
+          <a class="more" href="#contato" data-servico="trilha" data-i18n="c3_a">Quero uma trilha →</a>
+        </article>
+        <article class="card reveal">
+          <div class="ico">🎙️</div>
+          <h3 data-i18n="c4_t">Identidade sonora</h3>
+          <p data-i18n="c4_p">Uma assinatura musical para a marca ser reconhecida pelo som, padronizada em todos os canais.</p>
+          <a class="more" href="#contato" data-servico="identidade" data-i18n="c4_a">Quero minha identidade →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SOLUÇÕES PARA EMPRESAS -->
+  <section id="solucoes" class="alt">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="s2_eyebrow">2 · Soluções para empresas</span>
+        <h2 class="section-title" data-i18n="s2_title">Uma produção ou som novo todo mês.</h2>
+        <p class="section-lead" data-i18n="s2_lead">Escolha o formato que combina com o momento da sua marca.</p>
+      </div>
+      <div class="duo">
+        <article class="card reveal">
+          <h3 data-i18n="d1_t">Produções avulsas</h3>
+          <p data-i18n="d1_p">Para quem precisa de um jingle, vinheta ou trilha personalizada, sem contrato.</p>
+          <a class="btn btn-primary" href="producoes-avulsas.html" data-i18n="d1_a">Conhecer as produções avulsas</a>
+        </article>
+        <article class="card reveal">
+          <h3 data-i18n="d2_t">Contratos mensais</h3>
+          <p data-i18n="d2_p">Para empresas, agências, rádios e outros clientes que precisam de entregas recorrentes, com contratos de 6 ou 12 meses.</p>
+          <a class="btn btn-plans" href="urbas-producoes.html" data-i18n="d2_a">Conhecer os planos mensais</a>
+        </article>
+      </div>
+      <div class="chips reveal">
+        <span class="chip" data-i18n="chip1">Comércios e pequenos negócios</span>
+        <span class="chip" data-i18n="chip2">Rádios</span>
+        <span class="chip" data-i18n="chip3">Agências de publicidade</span>
+        <span class="chip" data-i18n="chip4">Profissionais liberais</span>
+        <span class="chip" data-i18n="chip5">Eventos</span>
+        <span class="chip" data-i18n="chip6">Criadores de conteúdo</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PORTFÓLIO -->
+  <section id="portfolio">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="s3_eyebrow">3 · Ouça nosso trabalho</span>
+        <h2 class="section-title" data-i18n="s3_title">Ouça o que a sua marca pode soar.</h2>
+        <p class="section-lead" data-i18n="s3_lead">Uma seleção de exemplos nas playlists da Urba's no Audiomack.</p>
+      </div>
+      <div class="tracks">
+        <div class="track reveal">
+          <small data-i18n="t1_s">Jingles</small><h3 data-i18n="t1_t">Playlist de jingles</h3>
+          <div class="wave" aria-hidden="true"></div>
+          <a class="btn btn-primary" href="https://audiomack.com/institutourbanorocha/playlist/jingles" target="_blank" rel="noopener" data-i18n="t1_a">Ouvir jingles</a>
+        </div>
+        <div class="track reveal">
+          <small data-i18n="t2_s">Vinhetas</small><h3 data-i18n="t2_t">Playlist de vinhetas</h3>
+          <div class="wave" aria-hidden="true"></div>
+          <a class="btn btn-primary" href="https://audiomack.com/institutourbanorocha/playlist/vinhetas" target="_blank" rel="noopener" data-i18n="t2_a">Ouvir vinhetas</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PACOTES E CONTRATAÇÃO -->
+  <section id="pacotes" class="alt">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="s4_eyebrow">4 · Pacotes e contratação</span>
+        <h2 class="section-title" data-i18n="s4_title">Compare e escolha.</h2>
+        <p class="section-lead" data-i18n="s4_lead">Valores de referência. O escopo e as condições finais são combinados em proposta.</p>
+      </div>
+      <div class="table-scroll reveal">
+        <table class="compare">
+          <thead><tr><th data-i18n="th1">Opção</th><th data-i18n="th2">O que inclui</th><th data-i18n="th3">Valor</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><b data-i18n="r1_n">Produção avulsa</b></td><td data-i18n="r1_i">Jingle, vinheta ou trilha sob medida</td><td data-i18n="r1_v">Sob orçamento</td><td><a href="producoes-avulsas.html" data-i18n="r1_a">Ver produções avulsas</a></td></tr>
+            <tr><td><b data-i18n="r2_n">Pacote de 10 vinhetas</b></td><td data-i18n="r2_i">10 vinhetas originais</td><td data-i18n="r2_v">R$ 797</td><td><a data-wa="pack10" href="https://wa.me/5531996675476" target="_blank" rel="noopener" data-i18n="r2_a">Quero o pacote</a></td></tr>
+            <tr><td><b data-i18n="r3_n">Plano Essencial</b></td><td data-i18n="r3_i">1 produção por mês, até 30 s</td><td data-i18n="r3_v">R$ 297/mês</td><td><a href="urbas-producoes.html#planos" data-i18n="plan_a">Ver plano</a></td></tr>
+            <tr><td><b data-i18n="r4_n">Plano Presença</b></td><td data-i18n="r4_i">Ofertas e campanhas contínuas</td><td data-i18n="r4_v">R$ 597/mês</td><td><a href="urbas-producoes.html#planos" data-i18n="plan_a">Ver plano</a></td></tr>
+            <tr><td><b data-i18n="r5_n">Plano Performance</b></td><td data-i18n="r5_i">Campanhas frequentes, multicanal</td><td data-i18n="r5_v">R$ 997/mês</td><td><a href="urbas-producoes.html#planos" data-i18n="plan_a">Ver plano</a></td></tr>
+            <tr><td><b data-i18n="r6_n">Plano Corporativo</b></td><td data-i18n="r6_i">Redes, emissoras e várias unidades</td><td data-i18n="r6_v">A partir de R$ 1.997/mês</td><td><a href="urbas-producoes.html#planos" data-i18n="plan_a">Ver plano</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. COMO FUNCIONA -->
+  <section id="como-funciona">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="s5_eyebrow">5 · Como funciona</span>
+        <h2 class="section-title" data-i18n="s5_title">Do primeiro contato ao áudio pronto.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h3 data-i18n="st1_t">Briefing</h3><p data-i18n="st1_p">Você conta sobre sua marca, seu público e o que precisa.</p></div>
+        <div class="step reveal"><h3 data-i18n="st2_t">Orçamento</h3><p data-i18n="st2_p">Enviamos proposta com prazo, formato e o que está incluso.</p></div>
+        <div class="step reveal"><h3 data-i18n="st3_t">Criação</h3><p data-i18n="st3_p">Letra, melodia e arranjo com a personalidade da sua marca.</p></div>
+        <div class="step reveal"><h3 data-i18n="st4_t">Aprovação</h3><p data-i18n="st4_p">Você ouve a prévia e pede os ajustes previstos.</p></div>
+        <div class="step reveal"><h3 data-i18n="st5_t">Entrega</h3><p data-i18n="st5_p">Mixagem, finalização e arquivos prontos para rádio, redes e eventos.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CONTATO E DÚVIDAS -->
+  <section id="contato">
+    <div class="wrap cta-grid">
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="s6_eyebrow">6 · Contato e dúvidas</span>
+        <h2 data-i18n-html="s6_title">Vamos criar o som da <span>sua marca?</span></h2>
+        <p class="section-lead" data-i18n="s6_lead">Conte o que você precisa e respondemos direto no WhatsApp, sem burocracia.</p>
+        <div class="faq">
+          <details><summary data-i18n="q1">Quanto tempo leva uma produção?</summary><p data-i18n="a1">O prazo é combinado no orçamento, conforme o formato e o material enviado por você.</p></details>
+          <details><summary data-i18n="q2">Posso pedir ajustes?</summary><p data-i18n="a2">Sim. Você ouve a prévia e solicita os ajustes previstos na proposta antes da finalização.</p></details>
+          <details><summary data-i18n="q3">O material é original?</summary><p data-i18n="a3">Sim. Letra, música e arranjo são criados exclusivamente para a sua marca.</p></details>
+          <details><summary data-i18n="q4">Em que formato recebo os arquivos?</summary><p data-i18n="a4">Em áudio pronto para rádio, redes sociais e eventos. Os formatos são definidos na proposta.</p></details>
+        </div>
+      </div>
+
+      <form class="reveal" id="form">
+        <label><span data-i18n="f_nome">Seu nome</span>
+          <input type="text" id="nome" placeholder="Como podemos te chamar?" data-i18n-ph="f_nome_ph" required>
+        </label>
+        <label><span data-i18n="f_emp">Empresa ou projeto</span>
+          <input type="text" id="empresa" placeholder="Nome da marca" data-i18n-ph="f_emp_ph">
+        </label>
+        <label><span data-i18n="f_serv">O que você precisa?</span>
+          <select id="servico">
+            <option value="jingle" data-i18n="o_jingle">Jingle</option>
+            <option value="vinhetas" data-i18n="o_vinhetas">Vinhetas</option>
+            <option value="trilha" data-i18n="o_trilha">Trilha sonora</option>
+            <option value="identidade" data-i18n="o_identidade">Identidade sonora</option>
+            <option value="conversar" data-i18n="o_conversar">Ainda não sei, quero conversar</option>
+          </select>
+        </label>
+        <label><span data-i18n="f_msg">Conte um pouco da ideia</span>
+          <textarea id="msg" placeholder="Ex.: sou dono de uma loja e quero um jingle para divulgar nas redes..." data-i18n-ph="f_msg_ph"></textarea>
+        </label>
+        <button class="btn" type="submit" data-i18n="f_send">Enviar pelo WhatsApp</button>
+        <p class="hint" data-i18n="f_hint">Ao enviar, o WhatsApp abre com sua mensagem pronta.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#home" class="brand"><img src="logo-urbas.jpg" alt="Urba's Produções"><span>URBA'S PRODUÇÕES</span></a>
+    <span data-i18n="foot_tag">U.T.I. da Música · Música que transforma marcas em presença.</span>
+    <span>© <span id="ano"></span> Urba's Produções</span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5531996675476" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" data-i18n-aria="wa_aria">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.700-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.600-.9-2.200-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.500s1.100 2.900 1.200 3.100c.1.200 2.100 3.200 5.100 4.500.7.3 1.300.5 1.700.6.7.2 1.400.2 1.900.1.600-.1 1.700-.7 2-1.400.2-.7.2-1.200.2-1.400-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2z"/></svg>
+</a>
+
+<script>
+  var WHATSAPP = "5531996675476";
+
+  var I18N = {
+    pt: {
+      htmlLang:"pt-BR",
+      meta_title:"Urba's Produções — Música que transforma marcas em presença",
+      meta_desc:"Jingles, vinhetas, trilhas sonoras e identidade sonora originais para empresas, rádios, eventos e redes sociais. Peça seu orçamento pelo WhatsApp.",
+      logo_alt:"Logotipo Urba's Produções", studio_alt:"Estúdio da Urba's Produções",
+      menu_aria:"Abrir menu", wa_aria:"Falar no WhatsApp",
+      n_servicos:"O que produzimos", n_solucoes:"Soluções", n_portfolio:"Portfólio", n_pacotes:"Pacotes", n_como:"Como funciona", n_contato:"Contato",
+      cta_quote_short:"Pedir orçamento", cta_quote:"Solicitar orçamento", cta_wa:"Falar no WhatsApp",
+      hero_eyebrow:"Estúdio & criação sonora", hero_sub:"Sua marca merece ser ouvida.",
+      hero_lead:"Jingles, vinhetas e produção sonora personalizada para destacar seu negócio.", rec:"Gravando agora",
+      s1_eyebrow:"1 · O que produzimos", s1_title:"Tudo o que sua marca precisa para soar única.",
+      s1_lead:"A Urba's é um estúdio criativo: todo conteúdo sonoro é original e feito sob medida para o seu negócio.",
+      c1_t:"Jingles", c1_p:"Letra, música e voz originais, com produção, mixagem e finalização. Acompanha 2 versões.", c1_a:"Quero um jingle →",
+      c2_t:"Vinhetas", c2_p:"Abertura, passagem, promocionais, assinaturas sonoras e chamadas comerciais para rádios, lojas, eventos e redes.", c2_a:"Quero vinhetas →",
+      c3_t:"Trilhas sonoras", c3_p:"Trilhas instrumentais personalizadas para vídeos, comerciais, apresentações, eventos e campanhas.", c3_a:"Quero uma trilha →",
+      c4_t:"Identidade sonora", c4_p:"Uma assinatura musical para a marca ser reconhecida pelo som, padronizada em todos os canais.", c4_a:"Quero minha identidade →",
+      s2_eyebrow:"2 · Soluções para empresas", s2_title:"Uma produção ou som novo todo mês.", s2_lead:"Escolha o formato que combina com o momento da sua marca.",
+      d1_t:"Produções avulsas", d1_p:"Para quem precisa de um jingle, vinheta ou trilha personalizada, sem contrato.", d1_a:"Conhecer as produções avulsas",
+      d2_t:"Contratos mensais", d2_p:"Para empresas, agências, rádios e outros clientes que precisam de entregas recorrentes, com contratos de 6 ou 12 meses.", d2_a:"Conhecer os planos mensais",
+      chip1:"Comércios e pequenos negócios", chip2:"Rádios", chip3:"Agências de publicidade", chip4:"Profissionais liberais", chip5:"Eventos", chip6:"Criadores de conteúdo",
+      s3_eyebrow:"3 · Ouça nosso trabalho", s3_title:"Ouça o que a sua marca pode soar.", s3_lead:"Uma seleção de exemplos nas playlists da Urba's no Audiomack.",
+      t1_s:"Jingles", t1_t:"Playlist de jingles", t1_a:"Ouvir jingles", t2_s:"Vinhetas", t2_t:"Playlist de vinhetas", t2_a:"Ouvir vinhetas",
+      s4_eyebrow:"4 · Pacotes e contratação", s4_title:"Compare e escolha.", s4_lead:"Valores de referência. O escopo e as condições finais são combinados em proposta.",
+      th1:"Opção", th2:"O que inclui", th3:"Valor",
+      r1_n:"Produção avulsa", r1_i:"Jingle, vinheta ou trilha sob medida", r1_v:"Sob orçamento", r1_a:"Ver produções avulsas",
+      r2_n:"Pacote de 10 vinhetas", r2_i:"10 vinhetas originais", r2_v:"R$ 797", r2_a:"Quero o pacote",
+      r3_n:"Plano Essencial", r3_i:"1 produção por mês, até 30 s", r3_v:"R$ 297/mês",
+      r4_n:"Plano Presença", r4_i:"Ofertas e campanhas contínuas", r4_v:"R$ 597/mês",
+      r5_n:"Plano Performance", r5_i:"Campanhas frequentes, multicanal", r5_v:"R$ 997/mês",
+      r6_n:"Plano Corporativo", r6_i:"Redes, emissoras e várias unidades", r6_v:"A partir de R$ 1.997/mês",
+      plan_a:"Ver plano",
+      s5_eyebrow:"5 · Como funciona", s5_title:"Do primeiro contato ao áudio pronto.",
+      st1_t:"Briefing", st1_p:"Você conta sobre sua marca, seu público e o que precisa.",
+      st2_t:"Orçamento", st2_p:"Enviamos proposta com prazo, formato e o que está incluso.",
+      st3_t:"Criação", st3_p:"Letra, melodia e arranjo com a personalidade da sua marca.",
+      st4_t:"Aprovação", st4_p:"Você ouve a prévia e pede os ajustes previstos.",
+      st5_t:"Entrega", st5_p:"Mixagem, finalização e arquivos prontos para rádio, redes e eventos.",
+      s6_eyebrow:"6 · Contato e dúvidas", s6_title:"Vamos criar o som da <span>sua marca?</span>",
+      s6_lead:"Conte o que você precisa e respondemos direto no WhatsApp, sem burocracia.",
+      q1:"Quanto tempo leva uma produção?", a1:"O prazo é combinado no orçamento, conforme o formato e o material enviado por você.",
+      q2:"Posso pedir ajustes?", a2:"Sim. Você ouve a prévia e solicita os ajustes previstos na proposta antes da finalização.",
+      q3:"O material é original?", a3:"Sim. Letra, música e arranjo são criados exclusivamente para a sua marca.",
+      q4:"Em que formato recebo os arquivos?", a4:"Em áudio pronto para rádio, redes sociais e eventos. Os formatos são definidos na proposta.",
+      f_nome:"Seu nome", f_nome_ph:"Como podemos te chamar?", f_emp:"Empresa ou projeto", f_emp_ph:"Nome da marca",
+      f_serv:"O que você precisa?", o_jingle:"Jingle", o_vinhetas:"Vinhetas", o_trilha:"Trilha sonora", o_identidade:"Identidade sonora", o_conversar:"Ainda não sei, quero conversar",
+      f_msg:"Conte um pouco da ideia", f_msg_ph:"Ex.: sou dono de uma loja e quero um jingle para divulgar nas redes...",
+      f_send:"Enviar pelo WhatsApp", f_hint:"Ao enviar, o WhatsApp abre com sua mensagem pronta.",
+      foot_tag:"U.T.I. da Música · Música que transforma marcas em presença.",
+      wa_hero:"Olá! Vim pelo site da Urba's e quero um orçamento.",
+      wa_pack10:"Olá! Tenho interesse no pacote de 10 vinhetas.",
+      wa_form:function(nome,empresa,servico,msg){
+        return "Olá! Meu nome é " + nome + (empresa ? " (" + empresa + ")" : "") +
+          ". Vim pelo site da Urba's e quero um orçamento de: " + servico + "." +
+          (msg ? "\n\nSobre o projeto: " + msg : "");
+      }
+    },
+    en: {
+      htmlLang:"en",
+      meta_title:"Urba's Produções — Music that turns brands into presence",
+      meta_desc:"Original jingles, stingers, soundtracks and sonic identity for businesses, radio stations, events and social media. Request your quote on WhatsApp.",
+      logo_alt:"Urba's Produções logo", studio_alt:"Urba's Produções studio",
+      menu_aria:"Open menu", wa_aria:"Chat on WhatsApp",
+      n_servicos:"What we produce", n_solucoes:"Solutions", n_portfolio:"Portfolio", n_pacotes:"Packages", n_como:"How it works", n_contato:"Contact",
+      cta_quote_short:"Get a quote", cta_quote:"Request a quote", cta_wa:"Chat on WhatsApp",
+      hero_eyebrow:"Studio & sound creation", hero_sub:"Your brand deserves to be heard.",
+      hero_lead:"Jingles, stingers and custom sound production to make your business stand out.", rec:"Recording now",
+      s1_eyebrow:"1 · What we produce", s1_title:"Everything your brand needs to sound unique.",
+      s1_lead:"Urba's is a creative studio: all sound content is original and tailor-made for your business.",
+      c1_t:"Jingles", c1_p:"Original lyrics, music and vocals, with production, mixing and mastering. Includes 2 versions.", c1_a:"I want a jingle →",
+      c2_t:"Stingers", c2_p:"Openers, transitions, promos, sonic signatures and commercial calls for radio stations, stores, events and social media.", c2_a:"I want stingers →",
+      c3_t:"Soundtracks", c3_p:"Custom instrumental tracks for videos, commercials, presentations, events and campaigns.", c3_a:"I want a soundtrack →",
+      c4_t:"Sonic identity", c4_p:"A musical signature so your brand is recognized by sound, consistent across every channel.", c4_a:"I want my identity →",
+      s2_eyebrow:"2 · Solutions for businesses", s2_title:"A new production or sound every month.", s2_lead:"Choose the format that fits your brand's moment.",
+      d1_t:"One-off productions", d1_p:"For those who need a custom jingle, stinger or soundtrack, with no contract.", d1_a:"Explore one-off productions",
+      d2_t:"Monthly contracts", d2_p:"For businesses, agencies, radio stations and other clients who need recurring deliveries, with 6- or 12-month contracts.", d2_a:"Explore monthly plans",
+      chip1:"Shops and small businesses", chip2:"Radio stations", chip3:"Advertising agencies", chip4:"Independent professionals", chip5:"Events", chip6:"Content creators",
+      s3_eyebrow:"3 · Listen to our work", s3_title:"Hear how your brand can sound.", s3_lead:"A selection of examples on Urba's playlists on Audiomack.",
+      t1_s:"Jingles", t1_t:"Jingles playlist", t1_a:"Listen to jingles", t2_s:"Stingers", t2_t:"Stingers playlist", t2_a:"Listen to stingers",
+      s4_eyebrow:"4 · Packages and hiring", s4_title:"Compare and choose.", s4_lead:"Reference prices. Final scope and terms are agreed in a proposal.",
+      th1:"Option", th2:"What's included", th3:"Price",
+      r1_n:"One-off production", r1_i:"Custom jingle, stinger or soundtrack", r1_v:"Quote on request", r1_a:"See one-off productions",
+      r2_n:"10-stinger package", r2_i:"10 original stingers", r2_v:"R$ 797", r2_a:"I want the package",
+      r3_n:"Essential plan", r3_i:"1 production per month, up to 30 s", r3_v:"R$ 297/month",
+      r4_n:"Presence plan", r4_i:"Ongoing offers and campaigns", r4_v:"R$ 597/month",
+      r5_n:"Performance plan", r5_i:"Frequent campaigns, multichannel", r5_v:"R$ 997/month",
+      r6_n:"Corporate plan", r6_i:"Networks, stations and multiple units", r6_v:"From R$ 1,997/month",
+      plan_a:"See plan",
+      s5_eyebrow:"5 · How it works", s5_title:"From first contact to finished audio.",
+      st1_t:"Briefing", st1_p:"You tell us about your brand, your audience and what you need.",
+      st2_t:"Quote", st2_p:"We send a proposal with timeline, format and what's included.",
+      st3_t:"Creation", st3_p:"Lyrics, melody and arrangement with your brand's personality.",
+      st4_t:"Approval", st4_p:"You hear the preview and request the adjustments provided for.",
+      st5_t:"Delivery", st5_p:"Mixing, mastering and files ready for radio, social media and events.",
+      s6_eyebrow:"6 · Contact and questions", s6_title:"Let's create the sound of <span>your brand?</span>",
+      s6_lead:"Tell us what you need and we'll reply directly on WhatsApp, no red tape.",
+      q1:"How long does a production take?", a1:"The timeline is agreed in the quote, depending on the format and the material you send.",
+      q2:"Can I request adjustments?", a2:"Yes. You hear the preview and request the adjustments provided for in the proposal before finalization.",
+      q3:"Is the material original?", a3:"Yes. Lyrics, music and arrangement are created exclusively for your brand.",
+      q4:"What format will I receive the files in?", a4:"As finished audio ready for radio, social media and events. Formats are defined in the proposal.",
+      f_nome:"Your name", f_nome_ph:"What should we call you?", f_emp:"Company or project", f_emp_ph:"Brand name",
+      f_serv:"What do you need?", o_jingle:"Jingle", o_vinhetas:"Stingers", o_trilha:"Soundtrack", o_identidade:"Sonic identity", o_conversar:"Not sure yet, I'd like to talk",
+      f_msg:"Tell us a bit about your idea", f_msg_ph:"E.g.: I own a store and I want a jingle to promote it on social media...",
+      f_send:"Send via WhatsApp", f_hint:"When you send, WhatsApp opens with your message ready.",
+      foot_tag:"U.T.I. da Música · Music that turns brands into presence.",
+      wa_hero:"Hello! I came through the Urba's website and would like a quote.",
+      wa_pack10:"Hello! I'm interested in the 10-stinger package.",
+      wa_form:function(nome,empresa,servico,msg){
+        return "Hello! My name is " + nome + (empresa ? " (" + empresa + ")" : "") +
+          ". I came through the Urba's website and would like a quote for: " + servico + "." +
+          (msg ? "\n\nAbout the project: " + msg : "");
+      }
+    }
+  };
+
+  var lang = "pt";
+
+  function waUrl(text){ return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text); }
+
+  function applyLang(l){
+    var d = I18N[l]; if (!d) return;
+    lang = l;
+    document.documentElement.lang = d.htmlLang;
+    document.title = d.meta_title;
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', d.meta_desc);
+
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.getAttribute('data-i18n'); if (d[k] !== undefined) el.textContent = d[k];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+      var k = el.getAttribute('data-i18n-html'); if (d[k] !== undefined) el.innerHTML = d[k];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
+      var k = el.getAttribute('data-i18n-ph'); if (d[k] !== undefined) el.setAttribute('placeholder', d[k]);
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function(el){
+      var k = el.getAttribute('data-i18n-alt'); if (d[k] !== undefined) el.setAttribute('alt', d[k]);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el){
+      var k = el.getAttribute('data-i18n-aria'); if (d[k] !== undefined) el.setAttribute('aria-label', d[k]);
+    });
+    document.querySelectorAll('[data-wa]').forEach(function(a){
+      a.setAttribute('href', waUrl(d['wa_' + a.getAttribute('data-wa')]));
+    });
+    document.querySelectorAll('.lang button').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l ? 'true' : 'false');
+    });
+    try { localStorage.setItem('urbas-lang', l); } catch(e){}
+  }
+
+  // idioma inicial: escolha salva > idioma do navegador > português
+  (function(){
+    var saved = null;
+    try { saved = localStorage.getItem('urbas-lang'); } catch(e){}
+    var start = saved || ((navigator.language || 'pt').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en');
+    applyLang(start);
+  })();
+
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click', function(){ applyLang(b.getAttribute('data-lang')); });
+  });
+
+  // menu mobile
+  var menu = document.getElementById('menu');
+  document.getElementById('toggle').addEventListener('click', function(){ menu.classList.toggle('open'); });
+  menu.addEventListener('click', function(){ menu.classList.remove('open'); });
+
+  // ano
+  document.getElementById('ano').textContent = new Date().getFullYear();
+
+  // ondas decorativas
+  document.querySelectorAll('.wave').forEach(function(w){
+    for (var i = 0; i < 42; i++){
+      var b = document.createElement('i');
+      b.style.height = (18 + Math.abs(Math.sin(i * 0.7) * 60) + Math.random() * 22) + '%';
+      w.appendChild(b);
+    }
+  });
+
+  // botões dos cards pré-selecionam o serviço
+  document.querySelectorAll('[data-servico]').forEach(function(a){
+    a.addEventListener('click', function(){
+      document.getElementById('servico').value = a.getAttribute('data-servico');
+    });
+  });
+
+  // formulário -> WhatsApp (mensagem no idioma ativo)
+  document.getElementById('form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var sel = document.getElementById('servico');
+    var nome = document.getElementById('nome').value.trim();
+    var empresa = document.getElementById('empresa').value.trim();
+    var servico = sel.options[sel.selectedIndex].text;
+    var msg = document.getElementById('msg').value.trim();
+    window.open(waUrl(I18N[lang].wa_form(nome, empresa, servico, msg)), "_blank");
+  });
+
+  // animação de entrada
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
